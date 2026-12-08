@@ -1,0 +1,163 @@
+.blacktop-card { border-color: #64485e; }
+.blacktop-card .game-status { color: #ffc485; }
+.blacktop-art {
+  isolation: isolate;
+  background: radial-gradient(ellipse at 74% 28%, #924e58, #4a355d 52%, #272948 92%);
+}
+.blacktop-art-court {
+  position: absolute; inset: 42% 7% -65%;
+  transform: perspective(240px) rotateX(34deg) rotateZ(-13deg);
+  border: 2px solid #ffe5afab;
+  background: radial-gradient(ellipse at 50% 10%, #ab584c 0 15%, #ffbd8675 15% 16%, transparent 16% 34%, #ffbd8675 34% 35%, transparent 35%), #394a76;
+  box-shadow: 0 0 36px #0a142dd7;
+}
+.blacktop-art-rim {
+  position: absolute; left: 62%; top: 23%; width: 24%; height: 22%;
+  border: clamp(3px, .6vw, 7px) solid #ff9a67;
+  border-radius: 50%; transform: rotate(-13deg);
+  box-shadow: 0 4px 0 #a34f4a, 0 0 17px #ff885556;
+}
+.blacktop-art-rim::after {
+  content: ''; position: absolute; z-index: -1; inset: 44% 9% -170%;
+  background: repeating-linear-gradient(62deg, #ffe8bb82 0 1px, transparent 2px 12px), repeating-linear-gradient(-60deg, #ffe8bb82 0 1px, transparent 2px 12px);
+  clip-path: polygon(0 0, 100% 0, 72% 98%, 28% 98%);
+}
+.blacktop-art-ball {
+  position: absolute; top: 18%; left: 25%; width: clamp(72px, 26%, 185px); aspect-ratio: 1;
+  border-radius: 50%; transform: rotate(-29deg);
+  background: linear-gradient(90deg, transparent 48%, #713b51 49% 51%, transparent 52%),
+    radial-gradient(ellipse at 50% 50%, transparent 46%, #713b51 47% 49%, transparent 50%),
+    radial-gradient(circle at 32% 24%, #ffce83 0, #f08e55 40%, #bd5548 72%, #723b55 100%);
+  box-shadow: inset -8px -12px 21px #54254851, 5px 18px 27px #1611267d;
+}
+.blacktop-art-ball::after { content: ''; position: absolute; inset: 48% 0 auto; height: 3%; border-radius: 50%; background: #713b51; }
+
+.blacktop-game {
+  position: fixed; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  background: #181828; color: #fff2d5;
+  --top-line: #4c4057;
+}
+.blacktop-header {
+  min-height: 70px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px;
+  padding: 8px clamp(10px, 3vw, 36px); background: #211e31; border-bottom: 1px solid var(--top-line);
+}
+.blacktop-lockup { display: grid; gap: 2px; }
+.blacktop-lockup b { font-size: clamp(16px, 2.35vw, 29px); line-height: 1.02; letter-spacing: -.075em; font-weight: 850; }
+.blacktop-lockup b span { color: #f68d66; }
+.blacktop-lockup small { color: #ceadc1; font-size: 11px; }
+.blacktop-board { display: flex; align-items: stretch; gap: 8px; text-align: center; }
+.blacktop-score {
+  min-width: clamp(46px, 12vw, 142px); padding: 7px 9px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 12px; font-weight: 650; color: var(--hooper);
+  background: color-mix(in srgb, var(--hooper) 12%, #272438); border: 1px solid color-mix(in srgb, var(--hooper) 35%, #30283e); border-radius: 8px;
+}
+.blacktop-score b { font: 850 clamp(20px, 3.5vw, 34px)/.93 ui-monospace, monospace; }
+.blacktop-clock { min-width: 63px; display: grid; align-content: center; gap: 4px; padding-inline: 4px; font: 750 20px/.9 ui-monospace, monospace; }
+.blacktop-clock small { color: #d3b5cb; font-size: 8px; font-weight: 650; white-space: nowrap; }
+.blacktop-clock.clock-low strong { color: #ff9273; }
+.blacktop-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.blacktop-actions button, .blacktop-dialog-actions button { padding: 7px 9px; border: 1px solid #61506b; border-radius: 8px; background: #352b43; font-weight: 650; font-size: 12px; white-space: nowrap; }
+.blacktop-actions button:hover, .blacktop-dialog-actions button:hover { background: #453353; }
+.blacktop-field { position: relative; overflow: hidden; background: #423b59; }
+.blacktop-field canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.blacktop-possession {
+  position: absolute; top: 12px; left: 13px; display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 9px; border: 1px solid #795f79; border-radius: 7px;
+  background: #271f36eb; font-size: 11px; pointer-events: none;
+}
+.blacktop-possession span { color: var(--hooper); font-weight: 750; }
+.blacktop-possession b { color: #f4dfd6; font-size: 11px; }
+.blacktop-possession em { font-style: normal; font-weight: 700; font-size: 11px; padding: 3px 7px; border-radius: 5px; color: #2b2236; background: #ffd9a3; }
+.blacktop-possession em.open { background: #75edb1; }
+.blacktop-possession em.tight { background: #ff9273; }
+.blacktop-call {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%); pointer-events: none;
+  padding: 7px 13px; border-radius: 8px;
+  background: #2d2239e8; border: 1px solid #7e607a; font-size: 12px; font-weight: 720; text-align: center;
+}
+.blacktop-call.blacktop-made { background: #47332b; border-color: #edbe75; color: #ffdc9b; font-size: 15px; }
+.blacktop-meter {
+  position: absolute; bottom: 4%; left: 50%; transform: translateX(-50%); pointer-events: none;
+  width: min(390px, calc(100% - 38px)); padding: 10px 14px 13px;
+  border-radius: 12px; border: 1px solid #ac848d; background: #221d33eb;
+  box-shadow: 0 9px 40px #160f258c;
+}
+.blacktop-meter header { display: flex; gap: 9px; justify-content: space-between; align-items: center; margin-bottom: 9px; font-size: 12px; }
+.blacktop-meter header b { color: var(--hooper); }
+.blacktop-meter header span { color: #e1cad3; }
+.blacktop-meter-track { position: relative; height: 12px; background: #593d56; border-radius: 5px; }
+.blacktop-meter-track i { position: absolute; top: 0; height: 100%; border-radius: 2px; background: #75edb1; box-shadow: 0 0 12px #75edb180; }
+.blacktop-meter-track em { position: absolute; inset: -3px auto -3px; width: 3px; transform: translateX(-50%); border-radius: 3px; background: #fff7dc; box-shadow: 0 0 6px #16112a; }
+.blacktop-footer {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 18px;
+  padding: 8px 14px; background: #211e31; color: #e7ccdc; font-size: 11px;
+}
+.blacktop-footer span:last-child { color: #ffcf9a; }
+.blacktop-overlay { position: absolute; inset: 0; z-index: 45; display: grid; place-items: center; background: #1a1429a9; backdrop-filter: blur(5px); padding: 15px; }
+.blacktop-dialog, .sheet.blacktop-lobby {
+  border: 1px solid #8c667f; border-radius: 22px;
+  background: radial-gradient(ellipse at 10% 0%, #533850, #2a223b 72%);
+  box-shadow: 0 22px 65px #160b26ae;
+}
+.blacktop-dialog { width: min(100%, 430px); padding: 25px; }
+.blacktop-kicker { color: #ffb884; font: 750 11px ui-monospace, monospace; letter-spacing: .1em; }
+.blacktop-dialog h1 { margin: 6px 0; font-size: clamp(27px, 5vw, 44px); line-height: 1.06; letter-spacing: -.035em; }
+.blacktop-dialog p { color: #f2d9e4; line-height: 1.5; }
+.blacktop-dialog-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+.blacktop-dialog-actions .blacktop-primary { border-color: var(--hooper); background: var(--hooper); color: #3b2035; }
+.blacktop-dialog-actions button:disabled { opacity: .5; cursor: default; }
+.blacktop-lobby h2 { margin: 4px 0 8px; }
+.blacktop-modes { margin: 16px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.blacktop-modes button { display: grid; align-content: center; text-align: left; gap: 4px; min-height: 82px; padding: 12px 15px; border: 1px solid #8c667f; border-radius: 13px; background: #48304b; }
+.blacktop-modes button b { color: #fff1d7; font-size: clamp(14px, 2.6vw, 21px); }
+.blacktop-modes button span { color: #e4c8d6; font-size: 12px; }
+.blacktop-modes button:disabled { opacity: .52; cursor: default; transform: none; }
+@media (max-width: 640px) {
+  .blacktop-header { grid-template-columns: 1fr auto; gap: 7px; }
+  .blacktop-board { grid-row: 2; grid-column: 1 / -1; justify-self: center; gap: 5px; }
+  .blacktop-score { min-width: 86px; }
+  .blacktop-actions button { padding: 5px 6px; font-size: 10px; }
+  .blacktop-call { top: 47px; }
+}
+
+/* Pocket Sports broadcast package. The game fills the screen; graphics sit over it. */
+.blacktop-game { display: block; background: #09141d; color: #fff6e4; }
+.blacktop-field { position: absolute; inset: 0; }
+.blacktop-header { position: absolute; inset: 0 0 auto; z-index: 3; min-height: 68px; border: 0; background: linear-gradient(#071018bb, transparent); pointer-events: none; }
+.blacktop-actions { pointer-events: auto; }
+.blacktop-lockup small { color: #9ebbbf; text-transform: uppercase; font: 10px monospace; letter-spacing: .15em; }
+.blacktop-board { position: fixed; left: 36px; bottom: 58px; display: flex; padding: 0; gap: 0; border: 1px solid #ffffff30; border-radius: 3px; background: #091821ed; box-shadow: 0 12px 36px #0006; }
+.blacktop-score { border: 0; border-radius: 0; padding: 9px 18px; min-width: 145px; background: transparent; border-top: 3px solid var(--hooper); }
+.blacktop-score span { font-size: 16px; font-weight: 850; letter-spacing: .07em; }
+.blacktop-score small { display: block; margin-top: 4px; color: #c8d5d5; font-size: 9px; font-weight: 500; letter-spacing: 0; }
+.blacktop-score b { font: 800 34px/1 system-ui; }
+.blacktop-clock { align-self: stretch; padding: 10px 15px; background: #e8e6dc; color: #102028; }
+.blacktop-clock small { font: 8px monospace; letter-spacing: .06em; }
+.blacktop-clock strong { color: #102028; font: 800 26px/1 system-ui; }
+.blacktop-actions button { border-radius: 4px; background: #10212bc9; border-color: #ffffff28; }
+.blacktop-possession { top: 88px; left: 36px; background: #091821b8; border: 0; border-left: 2px solid var(--hooper); border-radius: 0; font-size: 11px; }
+.blacktop-call { top: 19%; border-radius: 2px; padding: 9px 24px; font: italic 850 24px system-ui; letter-spacing: -.03em; text-transform: uppercase; background: #10232bec; border: 1px solid #6f9a9b; }
+.blacktop-made { color: #91ffd3; }
+.blacktop-name { position: absolute; transform: translate(-50%, 18px); padding: 3px 8px; background: #07141dbb; border-radius: 3px; border-top: 2px solid var(--hooper); font-size: 11px; font-weight: 700; pointer-events: none; white-space: nowrap; }
+.blacktop-name small { display: block; color: var(--hooper); font: 7px monospace; letter-spacing: .12em; margin-top: 2px; }
+.blacktop-meter { bottom: auto; width: 20px; height: 112px; padding: 3px; border: 2px solid #f2f4e7; border-radius: 10px; background: #07141ded; transform: translate(14px, -30%); box-shadow: 0 2px 12px #0008; }
+.blacktop-meter header { position: absolute; left: 25px; top: -5px; width: 140px; font-size: 10px; text-shadow: 0 2px 4px #000; }
+.blacktop-meter header b { display: none; }.blacktop-meter header span { color: white; }
+.blacktop-meter-track { height: 100%; border-radius: 5px; background: #566372; }
+.blacktop-meter-track i { top: auto; left: 0; width: 100%; background: #69ff93; box-shadow: 0 0 10px #63fb87; }
+.blacktop-meter-track em { inset: auto -5px; width: auto; height: 3px; transform: none; }
+.blacktop-footer { position: absolute; inset: auto 0 0; min-height: 34px; background: #09141de8; color: #c1d1d4; font-size: 10px; z-index: 3; }
+.blacktop-dialog { border-radius: 4px; border-color: #50717b; background: linear-gradient(130deg, #16333c, #0b1822); width: min(540px, 90vw); padding: 38px; }
+.blacktop-dialog h1 { text-transform: uppercase; font-style: italic; }
+.blacktop-kicker { color: #71e4ca; }
+.blacktop-intro { position: absolute; inset: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(90deg, #06131ee8, #06131e60, #06131ee8); text-align: center; }
+.blacktop-intro > span { font: 11px monospace; letter-spacing: .3em; color: #9af1d8; }
+.blacktop-intro h1 { margin: 12px 0 30px; font: italic 900 clamp(44px, 7vw, 96px)/1 system-ui; letter-spacing: -.06em; }
+.blacktop-intro h1 i { color: #9af1d8; }.blacktop-intro > div { display: flex; align-items: center; gap: 50px; font-size: 26px; }
+.blacktop-intro b:first-child { color: #ffd065; }.blacktop-intro b:last-child { color: #63edcd; }
+.blacktop-intro em { font: italic 900 18px system-ui; color: #aebcbe; }
+.blacktop-intro p { font-size: 13px; color: #c4d1d3; }.blacktop-intro button { margin-top: 30px; padding: 12px 22px; border: 1px solid #789295; border-radius: 4px; }
+@media(max-width:640px) { .blacktop-board { left: 12px; bottom: 68px; }.blacktop-score { min-width: 100px; padding: 7px; }.blacktop-clock { padding: 7px; }.blacktop-possession { left: 12px; }.blacktop-footer { font-size: 8px; } }
+.blacktop-actions { grid-column: 3; }.blacktop-clock.clock-low strong { color: #c62f30; }
+.release-quality { position: absolute; left: 28px; top: 25px; color: #f4f1df; text-shadow: 0 2px 5px #000; font: italic 900 22px system-ui; text-transform: uppercase; animation: release-pop .25s ease-out; }.quality-perfect { color: #72ffae; }.quality-early,.quality-late { color: #ffba80; }.released { opacity: .5; }
+@keyframes release-pop { from { transform: scale(1.4); opacity: .2; } }

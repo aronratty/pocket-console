@@ -1,0 +1,7 @@
+{
+  "name": "@gaming/protocol", "version": "0.0.1", "private": true, "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "generate": "node scripts/generate.mjs", "test": "node --test scripts/contract.test.mjs scripts/reachability.test.mjs" },
+  "dependencies": { "ajv": "8.20.0" },
+  "devDependencies": { "json-schema-to-typescript": "16.0.0" }
+}

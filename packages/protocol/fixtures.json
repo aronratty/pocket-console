@@ -1,0 +1,278 @@
+{
+  "valid": [
+    {
+      "type": "CREATE_CONSOLE"
+    },
+    {
+      "type": "JOIN_CONSOLE",
+      "roomCode": "000123"
+    },
+    {
+      "type": "RECONNECT_CONTROLLER",
+      "roomCode": "123456",
+      "reconnectToken": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "type": "CONTROLLER_INPUT",
+      "sequence": 0,
+      "leftStick": {
+        "x": 1,
+        "y": -1
+      },
+      "buttons": [
+        "ZOOM",
+        "SHOOT",
+        "DUAL"
+      ],
+      "rightStick": {
+        "x": -1,
+        "y": 0.5
+      }
+    },
+    {
+      "type": "CONTROLLER_INPUT",
+      "sequence": 9007199254740991,
+      "leftStick": {
+        "x": 0,
+        "y": 0
+      },
+      "buttons": [],
+      "rightStick": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ],
+  "invalid": [
+    {},
+    null,
+    [],
+    {
+      "type": "UNKNOWN"
+    },
+    {
+      "type": "JOIN_CONSOLE",
+      "roomCode": "12345"
+    },
+    {
+      "type": "JOIN_CONSOLE",
+      "roomCode": 123456
+    },
+    {
+      "type": "CREATE_CONSOLE",
+      "controllerId": "spoof"
+    },
+    {
+      "Type": "CREATE_CONSOLE"
+    },
+    {
+      "type": "RECONNECT_CONTROLLER",
+      "roomCode": "123456",
+      "reconnectToken": "guess"
+    },
+    {
+      "type": "CONTROLLER_INPUT",
+      "sequence": -1,
+      "leftStick": {
+        "x": 0,
+        "y": 0
+      },
+      "buttons": [],
+      "rightStick": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "type": "CONTROLLER_INPUT",
+      "sequence": 1.5,
+      "leftStick": {
+        "x": 0,
+        "y": 0
+      },
+      "buttons": [],
+      "rightStick": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "type": "CONTROLLER_INPUT",
+      "sequence": 9007199254740992,
+      "leftStick": {
+        "x": 0,
+        "y": 0
+      },
+      "buttons": [],
+      "rightStick": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "type": "CONTROLLER_INPUT",
+      "sequence": 9007199254740991,
+      "leftStick": {
+        "x": 0,
+        "y": 0
+      },
+      "buttons": [
+        "B"
+      ],
+      "rightStick": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "type": "CONTROLLER_INPUT",
+      "sequence": 9007199254740991,
+      "leftStick": {
+        "x": 0,
+        "y": 0
+      },
+      "buttons": [
+        "ZOOM",
+        "ZOOM"
+      ],
+      "rightStick": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "type": "CONTROLLER_INPUT",
+      "sequence": 9007199254740991,
+      "leftStick": {
+        "x": 0,
+        "y": 0
+      },
+      "buttons": null,
+      "rightStick": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "type": "CONTROLLER_INPUT",
+      "sequence": 9007199254740991,
+      "leftStick": {
+        "x": 1.01,
+        "y": 0
+      },
+      "buttons": [],
+      "rightStick": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "type": "CONTROLLER_INPUT",
+      "sequence": 9007199254740991,
+      "leftStick": {
+        "X": 0,
+        "y": 0
+      },
+      "buttons": [],
+      "rightStick": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "type": "CONTROLLER_INPUT",
+      "sequence": 9007199254740991,
+      "leftStick": {
+        "x": 0
+      },
+      "buttons": [],
+      "rightStick": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "type": "CONTROLLER_INPUT",
+      "sequence": 9007199254740991,
+      "leftStick": {
+        "x": 0,
+        "y": 0
+      },
+      "buttons": [],
+      "controllerId": "spoof",
+      "rightStick": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "type": "CONTROLLER_INPUT",
+      "sequence": 1,
+      "leftStick": {
+        "x": 0,
+        "y": 0
+      },
+      "buttons": []
+    },
+    {
+      "type": "CONTROLLER_INPUT",
+      "sequence": 1,
+      "leftStick": {
+        "x": 0,
+        "y": 0
+      },
+      "rightStick": {
+        "x": 0,
+        "y": 1.5
+      },
+      "buttons": []
+    },
+    {
+      "type": "CONTROLLER_INPUT",
+      "sequence": 1,
+      "leftStick": {
+        "x": 0,
+        "y": 0
+      },
+      "rightStick": {
+        "x": 0
+      },
+      "buttons": []
+    },
+    {
+      "type": "CONTROLLER_INPUT",
+      "sequence": 1,
+      "leftStick": {
+        "x": 0,
+        "y": 0
+      },
+      "rightStick": {
+        "x": 0,
+        "y": 0
+      },
+      "buttons": [
+        "A"
+      ]
+    },
+    {
+      "type": "CONTROLLER_INPUT",
+      "sequence": 1,
+      "leftStick": {
+        "x": 0,
+        "y": 0
+      },
+      "rightStick": {
+        "x": 0,
+        "y": 0
+      },
+      "buttons": [
+        "UTILITY",
+        "SHOOT",
+        "ZOOM",
+        "SUPER",
+        "DUAL",
+        "DUAL"
+      ]
+    }
+  ]
+}

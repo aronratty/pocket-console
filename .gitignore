@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.env*
+!.env.example
+.DS_Store
+coverage/
+.vercel
+
+# Local scratch: screenshots, test logs and planning notes
+artifacts/

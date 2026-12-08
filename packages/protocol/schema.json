@@ -1,0 +1,351 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WireMessage",
+  "anyOf": [
+    {
+      "$ref": "#/definitions/CreateConsole"
+    },
+    {
+      "$ref": "#/definitions/JoinConsole"
+    },
+    {
+      "$ref": "#/definitions/ReconnectController"
+    },
+    {
+      "$ref": "#/definitions/ControllerInput"
+    },
+    {
+      "$ref": "#/definitions/ConsoleCreated"
+    },
+    {
+      "$ref": "#/definitions/ControllerJoined"
+    },
+    {
+      "$ref": "#/definitions/RoomState"
+    },
+    {
+      "$ref": "#/definitions/ControllerInputForwarded"
+    },
+    {
+      "$ref": "#/definitions/ConsoleClosed"
+    },
+    {
+      "$ref": "#/definitions/ErrorMessage"
+    }
+  ],
+  "definitions": {
+    "ControllerInfo": {
+      "type": "object",
+      "properties": {
+        "controllerId": {
+          "type": "string"
+        },
+        "playerSlot": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "isPrimary": {
+          "type": "boolean"
+        },
+        "connected": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "controllerId",
+        "playerSlot",
+        "isPrimary",
+        "connected"
+      ],
+      "additionalProperties": false
+    },
+    "CreateConsole": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "CREATE_CONSOLE"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "JoinConsole": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "JOIN_CONSOLE"
+        },
+        "roomCode": {
+          "type": "string",
+          "pattern": "^[0-9]{6}$"
+        }
+      },
+      "required": [
+        "type",
+        "roomCode"
+      ],
+      "additionalProperties": false
+    },
+    "ReconnectController": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "RECONNECT_CONTROLLER"
+        },
+        "roomCode": {
+          "type": "string",
+          "pattern": "^[0-9]{6}$"
+        },
+        "reconnectToken": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43
+        }
+      },
+      "required": [
+        "type",
+        "roomCode",
+        "reconnectToken"
+      ],
+      "additionalProperties": false
+    },
+    "ControllerInput": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "CONTROLLER_INPUT"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "leftStick": {
+          "$ref": "#/definitions/Stick"
+        },
+        "rightStick": {
+          "$ref": "#/definitions/Stick"
+        },
+        "buttons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "UTILITY",
+              "SHOOT",
+              "ZOOM",
+              "SUPER",
+              "DUAL"
+            ]
+          },
+          "maxItems": 5,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "type",
+        "sequence",
+        "leftStick",
+        "rightStick",
+        "buttons"
+      ],
+      "additionalProperties": false
+    },
+    "ConsoleCreated": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "CONSOLE_CREATED"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "roomCode": {
+          "type": "string",
+          "pattern": "^[0-9]{6}$"
+        },
+        "maxControllers": {
+          "const": 4
+        }
+      },
+      "required": [
+        "type",
+        "sessionId",
+        "roomCode",
+        "maxControllers"
+      ],
+      "additionalProperties": false
+    },
+    "ControllerJoined": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "CONTROLLER_JOINED"
+        },
+        "controllerId": {
+          "type": "string"
+        },
+        "playerSlot": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "isPrimary": {
+          "type": "boolean"
+        },
+        "reconnectToken": {
+          "type": "string"
+        },
+        "roomCode": {
+          "type": "string",
+          "pattern": "^[0-9]{6}$"
+        },
+        "reconnected": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "controllerId",
+        "playerSlot",
+        "isPrimary",
+        "reconnectToken",
+        "roomCode",
+        "reconnected"
+      ],
+      "additionalProperties": false
+    },
+    "RoomState": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "ROOM_STATE"
+        },
+        "controllers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ControllerInfo"
+          },
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "type",
+        "controllers"
+      ],
+      "additionalProperties": false
+    },
+    "ControllerInputForwarded": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "CONTROLLER_INPUT_FORWARDED"
+        },
+        "controllerId": {
+          "type": "string"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "leftStick": {
+          "$ref": "#/definitions/Stick"
+        },
+        "rightStick": {
+          "$ref": "#/definitions/Stick"
+        },
+        "buttons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "UTILITY",
+              "SHOOT",
+              "ZOOM",
+              "SUPER",
+              "DUAL"
+            ]
+          },
+          "maxItems": 5,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "type",
+        "controllerId",
+        "sequence",
+        "leftStick",
+        "rightStick",
+        "buttons"
+      ],
+      "additionalProperties": false
+    },
+    "ConsoleClosed": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "CONSOLE_CLOSED"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "ErrorMessage": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "ERROR"
+        },
+        "code": {
+          "type": "string",
+          "enum": [
+            "BAD_MESSAGE",
+            "ROOM_NOT_FOUND",
+            "ROOM_FULL",
+            "INVALID_TOKEN",
+            "ALREADY_PAIRED",
+            "NOT_PAIRED",
+            "RATE_LIMITED",
+            "TOO_MANY_ATTEMPTS",
+            "INTERNAL_ERROR"
+          ]
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "code",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "Stick": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

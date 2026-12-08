@@ -1,0 +1,62 @@
+[
+  {
+    "type": "CONSOLE_CREATED",
+    "sessionId": "session",
+    "roomCode": "123456",
+    "maxControllers": 4
+  },
+  {
+    "type": "CONTROLLER_JOINED",
+    "controllerId": "ctrl_1",
+    "playerSlot": 1,
+    "isPrimary": true,
+    "reconnectToken": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "roomCode": "123456",
+    "reconnected": false
+  },
+  {
+    "type": "ROOM_STATE",
+    "controllers": [
+      {
+        "controllerId": "ctrl_1",
+        "playerSlot": 1,
+        "isPrimary": true,
+        "connected": true
+      }
+    ]
+  },
+  {
+    "type": "ROOM_STATE",
+    "controllers": []
+  },
+  {
+    "type": "CONTROLLER_INPUT_FORWARDED",
+    "controllerId": "ctrl_1",
+    "sequence": 0,
+    "leftStick": {
+      "x": 0.5,
+      "y": -0.5
+    },
+    "buttons": [
+      "UTILITY",
+      "ZOOM"
+    ],
+    "rightStick": {
+      "x": 0.25,
+      "y": -0.75
+    }
+  },
+  {
+    "type": "CONSOLE_CLOSED"
+  },
+  {
+    "type": "ERROR",
+    "code": "ROOM_FULL",
+    "message": "Room is full."
+  },
+  {
+    "type": "ERROR",
+    "code": "TOO_MANY_ATTEMPTS",
+    "message": "Too many wrong codes. Try again in 1 second."
+  }
+]

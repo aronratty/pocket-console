@@ -1,0 +1,5 @@
+*_test.go
+cmd/
+Dockerfile
+fly.toml
+.dockerignore

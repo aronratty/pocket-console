@@ -1,0 +1,21 @@
+{
+  "name": "gaming-platform",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "pnpm --filter @gaming/console build && pnpm --filter @gaming/controller build",
+    "typecheck": "pnpm --filter './apps/*' -r typecheck",
+    "protocol:generate": "pnpm --filter @gaming/protocol generate",
+    "test:protocol": "pnpm --filter @gaming/protocol test",
+    "test:go": "cd services/game-server && GOCACHE=${GOCACHE:-/tmp/gaming-go-build} go test -race ./...",
+    "test:input": "node --test apps/controller/lib/input.test.mjs apps/controller/lib/gestures.test.mjs apps/controller/lib/settings.test.mjs",
+    "test": "pnpm test:protocol && pnpm test:input && pnpm test:games && pnpm test:go",
+    "test:games": "node --test apps/console/lib/blacktop.test.mjs apps/console/lib/knockout.test.mjs apps/console/lib/pairing.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "prettier": "^3.10.1",
+    "typescript": "^5.9.3"
+  }
+}
