@@ -1,8 +1,22 @@
 # Pocket Console
 
-A laptop browser is the game console; phones are the controllers. Open the console, scan its QR code, and your phone becomes a two-thumb gamepad. No app, no account.
+**Your laptop is the console. Your phones are the controllers.** Open the console, scan its QR code, and your phone becomes a two-thumb gamepad. No app, no account, up to four players.
 
-**Play:** console <https://pocket-console-eight.vercel.app> · controller <https://pocket-controller.vercel.app>
+## ▶ Play now
+
+| | |
+| --- | --- |
+| **[Open the console](https://pocket-console-eight.vercel.app)** | On a laptop or TV browser. Shows a QR code. |
+| **[Open the controller](https://pocket-controller.vercel.app)** | On a phone, if you'd rather type the 6-digit code than scan. |
+
+1. Open the console on the big screen and click **Controllers**.
+2. Scan the QR code with your phone's camera (or open the controller link and type the code).
+3. Pick a game and play: **Blacktop 1v1**, **Circuit Clash**, **Range Zero**.
+
+Left thumb moves, right thumb aims, tap to shoot. Close the phone tab mid-game and reopen it within 30 seconds to get your seat back.
+
+![Console home screen with four players connected](docs/img/console-home.jpg)
+![Circuit Clash, four-player split screen](docs/img/circuit-clash.jpg)
 
 ```text
 phone touch ─▶ gestures ─▶ input state ─▶ WebSocket ─▶ Go relay ─▶ WebSocket ─▶ console ─▶ game

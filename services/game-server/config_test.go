@@ -77,8 +77,8 @@ func TestDevOriginDerivedFromHost(t *testing.T) {
 	}{
 		{"192.168.1.77:8080", "http://192.168.1.77:3001", true},
 		{"192.168.1.77:8080", "http://192.168.1.77:3000", true},
-		{"100.118.13.164:8080", "http://100.118.13.164:3001", true},
-		{"Aarons-MacBook-Pro-7.local:8080", "http://aarons-macbook-pro-7.local:3000", true},
+		{"100.64.12.34:8080", "http://100.64.12.34:3001", true},
+		{"Dev-MacBook-Pro.local:8080", "http://dev-macbook-pro.local:3000", true},
 		{"localhost:8080", "http://localhost:3001", true},
 		{"[::1]:8080", "http://[::1]:3001", true},
 		{"192.168.1.77:8080", "http://192.168.1.78:3001", false},  // different machine

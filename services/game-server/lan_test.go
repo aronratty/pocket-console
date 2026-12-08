@@ -42,16 +42,16 @@ func TestRankPrefersWifiOverVirtual(t *testing.T) {
 		iface("docker0", up, "172.17.0.1"),
 		iface("vmnet8", up, "192.168.100.1"),
 		iface("tailscale0", up, "100.101.102.103"),
-		iface("en0", up, "100.118.13.164"),
+		iface("en0", up, "100.64.12.34"),
 	}))
-	if !equal(got, []string{"100.118.13.164"}) {
+	if !equal(got, []string{"100.64.12.34"}) {
 		t.Fatalf("got %v, want only the Wi-Fi address", got)
 	}
 }
 
 func TestRankAcceptsCGNATOnWifi(t *testing.T) {
 	// This laptop's real Wi-Fi is in 100.64.0.0/10, which is not RFC1918.
-	if got := ips(rankInterfaces([]lanIface{iface("en0", up, "100.118.13.164")})); !equal(got, []string{"100.118.13.164"}) {
+	if got := ips(rankInterfaces([]lanIface{iface("en0", up, "100.64.12.34")})); !equal(got, []string{"100.64.12.34"}) {
 		t.Fatalf("got %v", got)
 	}
 }
@@ -100,10 +100,10 @@ func TestLANHostOverrideFirst(t *testing.T) {
 
 func TestMDNSHostname(t *testing.T) {
 	for in, want := range map[string]string{
-		"Aarons-MacBook-Pro-7.local": "Aarons-MacBook-Pro-7.local",
-		"Aarons-MacBook-Pro-7":       "Aarons-MacBook-Pro-7.local",
-		"host.example.lan":           "host.local",
-		"":                           "",
+		"Dev-MacBook-Pro.local": "Dev-MacBook-Pro.local",
+		"Dev-MacBook-Pro":       "Dev-MacBook-Pro.local",
+		"host.example.lan":      "host.local",
+		"":                      "",
 	} {
 		if got := mdnsHostname(in); got != want {
 			t.Errorf("%q: got %q want %q", in, got, want)

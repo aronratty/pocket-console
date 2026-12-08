@@ -2,11 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildJoinURLs } from './pairing.ts';
 
-const lan = { addresses: [{ ip: '100.118.13.164' }], hostname: 'Aarons-MacBook-Pro-7.local' };
+const lan = { addresses: [{ ip: '100.64.12.34' }], hostname: 'Dev-MacBook-Pro.local' };
 
 test('console opened as localhost still yields a LAN QR, never localhost', () => {
   const { primary } = buildJoinURLs({ lan, pageHost: 'localhost', roomCode: '123456' });
-  assert.equal(primary, 'http://100.118.13.164:3001/?room=123456&auto=1');
+  assert.equal(primary, 'http://100.64.12.34:3001/?room=123456&auto=1');
 });
 
 test('room code and auto=1 are in the query of every link', () => {
@@ -40,7 +40,7 @@ test('configured URL keeps an existing path and query', () => {
 
 test('IP change: a new lan list yields a new primary', () => {
   const before = buildJoinURLs({ lan, pageHost: 'localhost', roomCode: '123456' }).primary;
-  const after = buildJoinURLs({ lan: { addresses: [{ ip: '192.168.0.77' }], hostname: 'Aarons-MacBook-Pro-7.local' }, pageHost: 'localhost', roomCode: '123456' }).primary;
+  const after = buildJoinURLs({ lan: { addresses: [{ ip: '192.168.0.77' }], hostname: 'Dev-MacBook-Pro.local' }, pageHost: 'localhost', roomCode: '123456' }).primary;
   assert.notEqual(before, after);
   assert.equal(after, 'http://192.168.0.77:3001/?room=123456&auto=1');
 });
